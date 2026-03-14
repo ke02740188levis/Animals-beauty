@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animals World | The Beauty of Wild Animals</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --primary: #2c5f2d; /* Forest Green */
+            --secondary: #97bc62; /* Leaf Green */
+            --accent: #d4a373; /* Sand */
+            --dark: #333333;
+            --light: #f4f4f4;
+            --white: #ffffff;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-main); line-height: 1.6; color: var(--dark); background-color: #faf9f6; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION --- */
+        header {
+            background: rgba(44, 95, 45, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--white); display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { color: var(--white); font-weight: 500; font-size: 1rem; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            /* FIXED: Removed trailing spaces in URL */
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Decorative Splash Overlay */
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, #faf9f6, transparent);
+        }
+        .hero-content h1 { font-size: 4rem; margin-bottom: 1rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); letter-spacing: 2px; }
+        .hero-content p { font-size: 1.3rem; max-width: 700px; margin: 0 auto 2.5rem; opacity: 0.9; }
+        .btn-cta {
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(212, 163, 115, 0.4);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        .btn-cta:hover { background-color: #c08e5e; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(212, 163, 115, 0.6); }
+
+        /* --- MAIN CONTENT GRID --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--primary); margin-bottom: 3rem; position: relative; display: inline-block; left: 50%; transform: translateX(-50%); }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent); margin: 10px auto 0; border-radius: 2px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+        .card-img-wrapper { height: 250px; overflow: hidden; }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .card:hover img { transform: scale(1.1); }
+        .card-body { padding: 2rem; }
+        .card-body h3 { color: var(--primary); font-size: 1.5rem; margin-bottom: 0.8rem; }
+        .card-link { display: inline-block; margin-top: 1rem; color: var(--primary); font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+
+        /* --- FOOTER --- */
+        footer { background: #1a1a1a; color: #ccc; padding: 4rem 2rem 2rem; margin-top: 4rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+        .footer-col h4 { color: var(--white); margin-bottom: 1.5rem; font-size: 1.2rem; }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col ul li a:hover { color: var(--accent); padding-left: 5px; }
+        .footer-bottom { text-align: center; border-top: 1px solid #333; padding-top: 2rem; font-size: 0.9rem; color: #888; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for demo */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🌍 Animals World</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li> <!-- Added About Link -->
+                <li><a href="lion.html">The Lion</a></li>
+                <li><a href="elephant.html">The Elephant</a></li>
+                <li><a href="dolphin.html">The Dolphin</a></li> <!-- Added Dolphin Link -->
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The Beauty of Wild Animals</h1>
+            <p>Explore the wonders of nature. Celebrate the majesty, strength, and grace of the world's most incredible creatures.</p>
+            <a href="lion.html" class="btn-cta">Start Exploring</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h2 class="section-title">Meet the Giants</h2>
+        <div class="grid">
+            <!-- Lion Card -->
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <!-- FIXED: Removed trailing spaces in src -->
+                    <img src="https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?auto=format&fit=crop&w=600&q=80" alt="Lion">
+                </div>
+                <div class="card-body">
+                    <h3>The Lion</h3>
+                    <p>Known as the "King of the Jungle," lions are powerful predators living in social prides across Africa.</p>
+                    <a href="lion.html" class="card-link">Discover the King →</a>
+                </div>
+            </div>
+            <!-- Elephant Card -->
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <!-- FIXED: Removed trailing spaces in src -->
+                    <img src="https://images.unsplash.com/photo-1607153333879-c174d265f1d2?auto=format&fit=crop&w=600&q=80" alt="Elephant">
+                </div>
+                <div class="card-body">
+                    <h3>The Elephant</h3>
+                    <p>The largest land animals on Earth, known for intelligence, strong memory, and crucial ecosystem roles.</p>
+                    <a href="elephant.html" class="card-link">Meet the Giant →</a>
+                </div>
+            </div>
+            <!-- Dolphin Card -->
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <!-- FIXED: Removed trailing spaces in src -->
+                    <img src="https://images.unsplash.com/photo-1607153333879-c174d265f1d2?auto=format&fit=crop&w=600&q=80" alt="Dolphin" style="filter: hue-rotate(180deg);">
+                </div>
+                <div class="card-body">
+                    <h3>The Dolphin</h3>
+                    <p>Highly intelligent marine mammals known for playful behavior and complex communication skills.</p>
+                    <!-- FIXED: Link now points to dolphin.html -->
+                    <a href="dolphin.html" class="card-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="container" id="contact" style="background: white; padding: 3rem; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+        <h2 style="color: var(--primary); margin-bottom: 1rem;">Get in Touch</h2>
+        <p style="margin-bottom: 2rem; color: #666;">Have questions about wildlife conservation or this project?</p>
+        <button class="btn-cta" onclick="alert('Thank you! This is a demo form.')">Send a Message</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Animals World</h4>
+                <p>Preserving nature for future generations. Learn about the beauty of wild animals.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="lion.html">The Lion</a></li>
+                    <li><a href="elephant.html">The Elephant</a></li>
+                    <!-- FIXED: Typo "Dolphine" -> "Dolphin" and correct link -->
+                    <li><a href="dolphin.html">The Dolphin</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>About Project</h4>
+                <p>This learning project was created using HTML, CSS, and JavaScript to showcase wildlife.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Animals World | All Rights Reserved</p>
+            <p style="margin-top: 10px; font-style: italic;">"When you know better, you do better" - Help save elephants!</p>
+        </div>
+    </footer>
+
+</body>
+</html>

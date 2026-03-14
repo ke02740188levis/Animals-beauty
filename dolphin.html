@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dolphin | Animals World</title>
+    <style>
+        /* --- SHARED STYLES (Consistent with Lion/Elephant/Index) --- */
+        :root { --primary: #2c5f2d; --secondary: #97bc62; --accent: #d4a373; --dark: #333; --light: #f4f4f4; --white: #fff; --ocean: #0077b6; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #faf9f6; color: var(--dark); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header { background: rgba(44, 95, 45, 0.95); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(5px); box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
+        .logo { color: var(--white); font-size: 1.5rem; font-weight: bold; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { color: var(--white); font-weight: 500; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- PAGE HERO (Splash Image) --- */
+        .page-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1607153333879-c174d265f1d2?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+        .page-hero h1 { font-size: 4rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.6); margin-bottom: 0.5rem; }
+        .page-hero p { font-size: 1.4rem; font-style: italic; opacity: 0.9; }
+
+        /* --- CONTENT LAYOUT --- */
+        .container { max-width: 1100px; margin: 4rem auto; padding: 0 2rem; }
+        
+        .intro-text { text-align: center; max-width: 800px; margin: 0 auto 4rem; font-size: 1.2rem; color: #555; }
+
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+        .info-box { 
+            background: var(--white); 
+            padding: 2rem; 
+            border-radius: 12px; 
+            border-left: 6px solid var(--ocean); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+            transition: transform 0.3s;
+        }
+        .info-box:hover { transform: translateY(-5px); }
+        .info-box h4 { color: var(--ocean); font-size: 1.2rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px; }
+        .info-box p { color: #666; font-size: 0.95rem; }
+
+        .species-section { margin-bottom: 4rem; }
+        .section-heading { color: var(--primary); font-size: 2.2rem; margin-bottom: 2rem; text-align: center; }
+        
+        .species-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .species-card { 
+            background: #fff; 
+            padding: 2.5rem; 
+            border-radius: 15px; 
+            border: 1px solid #eee; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s;
+            border-top: 5px solid var(--ocean);
+        }
+        .species-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .species-card h3 { color: var(--ocean); margin-bottom: 0.5rem; font-size: 1.4rem; }
+        .species-card .sci-name { color: #888; font-style: italic; margin-bottom: 1rem; display: block; }
+        .species-card ul { list-style: disc; padding-left: 1.2rem; color: #555; }
+        .species-card li { margin-bottom: 0.6rem; }
+
+        .facts-section { 
+            background-color: var(--ocean); 
+            color: var(--white); 
+            border-radius: 20px; 
+            padding: 3rem; 
+            margin-top: 4rem; 
+            text-align: center;
+        }
+        .facts-section h3 { color: var(--accent); font-size: 2rem; margin-bottom: 2rem; }
+        .facts-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+        .fact-item { background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 10px; font-size: 0.95rem; }
+
+        /* Gallery */
+        .gallery-section { margin-top: 4rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+        .gallery-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; transition: transform 0.3s; cursor: pointer; }
+        .gallery-grid img:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        /* --- FOOTER --- */
+        footer { background: #1a1a1a; color: #ccc; padding: 3rem 2rem 1rem; margin-top: 5rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .footer-col h4 { color: var(--white); margin-bottom: 1rem; }
+        .footer-col ul li { margin-bottom: 0.5rem; }
+        .footer-col ul li a:hover { color: var(--accent); }
+        .footer-bottom { text-align: center; border-top: 1px solid #333; padding-top: 1.5rem; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🌍 Animals World</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="lion.html">The Lion</a></li>
+                <li><a href="elephant.html">The Elephant</a></li>
+                 <li><a href="elephant.html">The Dolphine</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Splash -->
+    <section class="page-hero">
+        <div>
+            <h1>🐬 The Dolphin</h1>
+            <p>Masters of the Ocean & Intelligent Communicators</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <div class="container">
+        <p class="intro-text">
+            Dolphins are highly intelligent marine mammals known for their playful behavior, complex communication skills, and strong social bonds. Found in oceans and rivers worldwide, they are among the most beloved creatures in the animal kingdom.
+        </p>
+
+        <!-- Key Stats Grid -->
+        <div class="info-grid">
+            <div class="info-box">
+                <h4>🧠 Intelligence</h4>
+                <p>One of the smartest animals on Earth. They have large brains relative to body size and show self-awareness.</p>
+            </div>
+            <div class="info-box">
+                <h4>🗣️ Communication</h4>
+                <p>Use clicks, whistles, and body language. Each dolphin has a unique "signature whistle" like a name.</p>
+            </div>
+            <div class="info-box">
+                <h4>🏊 Speed & Agility</h4>
+                <p>Can swim up to 20-25 mph (32-40 km/h) and leap high out of the water (breaching).</p>
+            </div>
+            <div class="info-box">
+                <h4>👥 Social Life</h4>
+                <p>Live in groups called <strong>pods</strong>. They cooperate to hunt and protect each other.</p>
+            </div>
+            <div class="info-box">
+                <h4>🦷 Diet</h4>
+                <p>Carnivores eating fish, squid, and crustaceans. They use echolocation to find prey.</p>
+            </div>
+            <div class="info-box">
+                <h4>💤 Sleep</h4>
+                <p>They sleep with one half of their brain at a time to keep breathing and watch for predators.</p>
+            </div>
+        </div>
+
+        <!-- Species Section -->
+        <div class="species-section">
+            <h2 class="section-heading">Common Dolphin Species</h2>
+            <div class="species-container">
+                <div class="species-card">
+                    <h3>Bottlenose Dolphin</h3>
+                    <span class="sci-name">Tursiops truncatus</span>
+                    <ul>
+                        <li>Most well-known species</li>
+                        <li>Found in temperate and tropical oceans</li>
+                        <li>Distinctive curved mouth ("smile")</li>
+                        <li>Highly adaptable to captivity and wild</li>
+                    </ul>
+                </div>
+                <div class="species-card">
+                    <h3>Orca (Killer Whale)</h3>
+                    <span class="sci-name">Orcinus orca</span>
+                    <ul>
+                        <li>Largest member of the dolphin family</li>
+                        <li>Distinctive black and white coloring</li>
+                        <li>Apex predators with complex hunting strategies</li>
+                        <li>Live in stable matriarchal pods</li>
+                    </ul>
+                </div>
+                <div class="species-card">
+                    <h3>Spinner Dolphin</h3>
+                    <span class="sci-name">Stenella longirostris</span>
+                    <ul>
+                        <li>Famous for spinning leaps out of water</li>
+                        <li>Found in tropical oceans worldwide</li>
+                        <li>Very social, living in large pods</li>
+                        <li>Slender body shape</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Amazing Facts Highlight -->
+        <div class="facts-section">
+            <h3>💡 Amazing Dolphin Facts</h3>
+            <div class="facts-list">
+                <div class="fact-item">They can recognize themselves in mirrors</div>
+                <div class="fact-item">Use echolocation (sonar) to "see" with sound</div>
+                <div class="fact-item">Can hold their breath for up to 15 minutes</div>
+                <div class="fact-item">Help sick or injured pod members</div>
+                <div class="fact-item">Play with seaweed and blow bubble rings</div>
+                <div class="fact-item">Never truly sleep with both brain halves</div>
+            </div>
+        </div>
+
+        <!-- Gallery -->
+        <div class="gallery-section">
+            <h3 style="color: var(--primary); font-size: 2rem; margin-bottom: 1.5rem; text-align: center;">Dolphin Gallery</h3>
+            <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1607153333879-c174d265f1d2?auto=format&fit=crop&w=600&q=80" alt="Dolphin Jumping">
+                <img src="https://images.unsplash.com/photo-1582967788606-a171f1080cae?auto=format&fit=crop&w=600&q=80" alt="Dolphin Underwater">
+                <img src="https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?auto=format&fit=crop&w=600&q=80" alt="Dolphins Swimming">
+                <img src="https://images.unsplash.com/photo-1570481662006-a3a1374699e8?auto=format&fit=crop&w=600&q=80" alt="Dolphin Close up">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col"><h4>Animals World</h4><p>Preserving nature for future generations.</p></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="lion.html">Lions</a></li><li><a href="elephant.html">Elephants</a></li><li><a href="dolphin.html">Dolphins</a></li></ul></div>
+            <div class="footer-col"><h4>About</h4><p>A learning project created using HTML & CSS.</p></div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Animals World | All Rights Reserved</p>
+            <p style="margin-top: 5px; color: var(--accent);">"When you know better, you do better" - Help save our oceans!</p>
+        </div>
+    </footer>
+
+</body>
+</html>

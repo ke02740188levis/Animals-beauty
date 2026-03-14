@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lion | Animals World</title>
+    <style>
+        /* --- SHARED STYLES --- */
+        :root { --primary: #2c5f2d; --secondary: #97bc62; --accent: #d4a373; --dark: #333; --light: #f4f4f4; --white: #fff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #faf9f6; color: var(--dark); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header { background: rgba(44, 95, 45, 0.95); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(5px); box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
+        .logo { color: var(--white); font-size: 1.5rem; font-weight: bold; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { color: var(--white); font-weight: 500; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- PAGE HERO (Splash Image) --- */
+        .page-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+        .page-hero h1 { font-size: 4rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.6); margin-bottom: 0.5rem; }
+        .page-hero p { font-size: 1.4rem; font-style: italic; opacity: 0.9; }
+
+        /* --- CONTENT --- */
+        .container { max-width: 1100px; margin: 4rem auto; padding: 0 2rem; }
+        .intro { text-align: center; max-width: 800px; margin: 0 auto 4rem; font-size: 1.2rem; color: #555; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+        .stat-card { 
+            background: var(--white); 
+            padding: 2rem; 
+            border-radius: 12px; 
+            border-left: 6px solid var(--primary); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+            transition: transform 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card h4 { color: var(--accent); font-size: 1.2rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px; }
+        .stat-card p { color: #666; font-size: 0.95rem; }
+
+        .gallery-section { margin-top: 4rem; }
+        .gallery-section h3 { color: var(--primary); font-size: 2rem; margin-bottom: 1.5rem; text-align: center; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+        .gallery-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; transition: transform 0.3s; cursor: pointer; }
+        .gallery-grid img:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        /* --- FOOTER --- */
+        footer { background: #1a1a1a; color: #ccc; padding: 3rem 2rem 1rem; margin-top: 5rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .footer-col h4 { color: var(--white); margin-bottom: 1rem; }
+        .footer-col ul li { margin-bottom: 0.5rem; }
+        .footer-col ul li a:hover { color: var(--accent); }
+        .footer-bottom { text-align: center; border-top: 1px solid #333; padding-top: 1.5rem; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🌍 Animals World</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="lion.html">The Lion</a></li>
+                <li><a href="elephant.html">The Elephant</a></li>
+                 <li><a href="elephant.html">The Dolphine</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Splash -->
+    <section class="page-hero">
+        <div>
+            <h1>🦁 The Lion</h1>
+            <p>The King of the Jungle</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <div class="container">
+        <p class="intro">
+            Lions are one of the most powerful animals in the world. Living mostly in the grasslands of sub-Saharan Africa, they are famous for their strength, courage, and unique social behavior as the only cats that live in groups.
+        </p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>⚖️ Weight</h4>
+                <p><strong>Males:</strong> 150-250 kg<br><strong>Females:</strong> 120-180 kg</p>
+            </div>
+            <div class="stat-card">
+                <h4>⚡ Speed</h4>
+                <p>Can sprint up to <strong>80 km/h</strong> in short bursts when chasing prey.</p>
+            </div>
+            <div class="stat-card">
+                <h4>👥 Social Life</h4>
+                <p>Live in groups called <strong>Prides</strong>, consisting of related females and their offspring.</p>
+            </div>
+            <div class="stat-card">
+                <h4>🍖 Diet</h4>
+                <p>Carnivores hunting zebras, antelopes, buffalo, and wildebeests.</p>
+            </div>
+        </div>
+
+        <div class="gallery-section">
+            <h3>Lion Gallery</h3>
+            <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=600&q=80" alt="Lion Portrait">
+                <img src="https://images.unsplash.com/photo-1505506874110-6a7a69069a08?auto=format&fit=crop&w=600&q=80" alt="Lion Resting">
+                <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=600&q=80" alt="Lioness">
+                <img src="https://images.unsplash.com/photo-1535083783855-76ae62b2914e?auto=format&fit=crop&w=600&q=80" alt="Lion Roar">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col"><h4>Animals World</h4><p>Preserving nature for future generations.</p></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="lion.html">Lions</a></li><li><a href="elephant.html">Elephants</a></li></ul></div>
+            <div class="footer-col"><h4>About</h4><p>A learning project created using HTML & CSS.</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Animals World | All Rights Reserved</p></div>
+    </footer>
+
+</body>
+</html>
